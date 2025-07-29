@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class StudentResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'    => $this->id,
+            'name'  => $this->name,
+            'roll_number' => $this->roll_number,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+            'email' => $this->email,
+            'section' => $this->section,
+            // add more fields if you need
+        ];
+    }
+}
