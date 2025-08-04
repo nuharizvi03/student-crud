@@ -22,23 +22,31 @@ class StudentController extends Controller
 
     public function store(Request $request)
 {
-    $request->validate([
-    'id' => 'required|integer',
-    'roll_number' => 'required|string',
-    'class' => 'required|string',
-    'section' => 'required|string',
-    'name' => 'required|string',
-    'email' => 'required|email|unique:students,email',
-]);
+    $validated = $request->validate([
+        'roll_number' => 'required|string|unique:students,roll_number',
+        'class'       => 'required|string',
+        'section'     => 'required|string',
+        'name'        => 'required|string',
+        'email'       => 'required|email|unique:students,email',
+    ]);
 
-    $student = Student::create($validated);
+    try {
+        $student = Student::create($validated);
+    } catch (QueryException $e) {
+        if ($e->errorInfo[1] === 1062) { // duplicate entry
+            return response()->json([
+                'message' => 'A student with that roll number or email already exists.'
+            ], 422);
+        }
+        throw $e; // rethrow unexpected
+    }
 
-    // Return 201 Created with JSON
     return response()->json([
         'message' => 'Student created successfully',
         'student' => $student
     ], 201);
 }
+
 
 
     // Show details of a single student

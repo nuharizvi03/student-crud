@@ -18,12 +18,13 @@ class StudentController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'id' => 'required|integer',
+            // 'id' => 'required|integer',
             'name' => 'required|string',
             'roll_number' => 'required|string',
             'class' => 'required|string',
             'section' => 'required|string',
             'email' => 'required|email',
+            // no 'id' here
         ]);
 
 

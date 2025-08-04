@@ -3,20 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-// use App\Http\Controllers\Controller;
-// use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class Student extends Model
 {
-
-protected $fillable = [
-    'id',
-    'roll_number',
-    'class',
-    'section',
-    'name',
-    'email',
-];
-
-
+    protected $fillable = [
+        'roll_number',
+        'class',
+        'section',
+        'name',
+        'email'    ];
 }
