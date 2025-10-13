@@ -16,25 +16,23 @@ class StudentController extends Controller
     }
 
     public function store(Request $request)
-    {
-        $validated = $request->validate([
-            // 'id' => 'required|integer',
-            'name' => 'required|string',
-            'roll_number' => 'required|string',
-            'class' => 'required|string',
-            'section' => 'required|string',
-            'email' => 'required|email',
-            // no 'id' here
-        ]);
+{
+    $validated = $request->validate([
+        'roll_number' => 'required',
+        'class' => 'required',
+        'section' => 'required',
+        'name' => 'required',
+        'email' => 'required|email|unique:students,email',
+    ]);
 
-
-        $student = \App\Models\Student::create($request->all());
+    $student = Student::create($validated);
 
     return response()->json([
         'message' => 'Student created successfully',
-        'data' => $student
-    ], 201);
-    }
+        'student' => $student
+    ], 201);  // <-- Make sure status is 201 Created
+}
+
 
     public function show($id)
     {
